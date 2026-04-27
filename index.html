@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07131a" />
+    <title>white noise</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise-texture" aria-hidden="true"></div>
+    <main class="app-shell">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">SANDSTORM / WHITE NOISE</p>
+          <h1>砂嵐みたいに、でもやさしいホワイトノイズ。</h1>
+          <p class="lede">
+            集中したい時、眠りにつく前、ざわつきを消したい時に使えるシンプルなノイズサイトです。
+          </p>
+        </div>
+
+        <div class="visual-stage" aria-hidden="true">
+          <div class="glow glow-a"></div>
+          <div class="glow glow-b"></div>
+          <canvas id="noiseCanvas"></canvas>
+          <div class="signal-ring"></div>
+        </div>
+      </section>
+
+      <section class="controls-panel" aria-label="noise controls">
+        <div class="transport-row">
+          <button id="toggleButton" class="primary-button" type="button">再生する</button>
+          <div class="status-block">
+            <span class="status-label">状態</span>
+            <strong id="statusText">停止中</strong>
+            <span id="timerText" class="timer-text">スリープタイマー: オフ</span>
+          </div>
+        </div>
+
+        <div class="control-stack">
+          <div class="mode-row" aria-label="noise modes">
+            <button class="mode-button is-active" type="button" data-mode="white">ホワイト</button>
+            <button class="mode-button" type="button" data-mode="pink">ピンク</button>
+            <button class="mode-button" type="button" data-mode="rain">雨音</button>
+          </div>
+
+          <div class="timer-row" aria-label="sleep timer">
+            <button class="timer-button" type="button" data-timer="0">タイマーなし</button>
+            <button class="timer-button" type="button" data-timer="15">15分</button>
+            <button class="timer-button" type="button" data-timer="30">30分</button>
+            <button class="timer-button" type="button" data-timer="60">60分</button>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <label class="control-card" for="volumeRange">
+            <div class="control-head">
+              <span>音量</span>
+              <strong id="volumeValue">45%</strong>
+            </div>
+            <input id="volumeRange" type="range" min="0" max="100" value="45" />
+          </label>
+
+          <label class="control-card" for="colorRange">
+            <div class="control-head">
+              <span>色味</span>
+              <strong id="colorValue">中立</strong>
+            </div>
+            <input id="colorRange" type="range" min="0" max="100" value="50" />
+          </label>
+
+          <label class="control-card" for="densityRange">
+            <div class="control-head">
+              <span>粒の細かさ</span>
+              <strong id="densityValue">高密度</strong>
+            </div>
+            <input id="densityRange" type="range" min="0" max="100" value="72" />
+          </label>
+        </div>
+
+        <div class="preset-row" aria-label="quick presets">
+          <button class="preset-button" type="button" data-volume="32" data-color="25" data-density="88">静かな夜</button>
+          <button class="preset-button" type="button" data-volume="45" data-color="50" data-density="72">標準</button>
+          <button class="preset-button" type="button" data-volume="60" data-color="72" data-density="54">砂嵐</button>
+        </div>
+
+        <p class="footnote">
+          ブラウザの自動再生制限のため、音はボタンを押してから鳴ります。
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

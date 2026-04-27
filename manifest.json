@@ -1,0 +1,18 @@
+{
+  "name": "white noise",
+  "short_name": "noise",
+  "description": "砂嵐風のホワイトノイズ、ピンクノイズ、雨音を切り替えて使えるノイズサイトです。",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#07131a",
+  "theme_color": "#07131a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
